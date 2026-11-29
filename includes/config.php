@@ -9,7 +9,7 @@ const SITE_NAME    = 'אינסטלטור ברגע';
 const SITE_TAGLINE = 'אינסטלציה בלי לחכות';
 
 // כתובת האתר המלאה, בלי לוכסן בסוף. אם ריק – נלקח אוטומטית מהדומיין שהאתר רץ עליו.
-const SITE_URL = '';
+const SITE_URL = 'https://plumberinsecond.com';
 
 // טלפון ווטסאפ
 const PHONE_DISPLAY = '053-932-1984';   // איך שהמספר מוצג באתר

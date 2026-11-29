@@ -25,18 +25,12 @@ RewriteRule ^(includes|data|raw|\.git)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
 </IfModule>
 
-<FilesMatch "\.(csv|txt|md|log|sh|yml)$">
+# קובץ המפתח של IndexNow (בינג) חייב להיות פתוח – כל שאר קבצי הטקסט חסומים
+<FilesMatch "^(?!8cee569309c1a9c934da103d0adc08a6\.txt$).*\.(csv|txt|md|log|sh|yml)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
 </FilesMatch>
-
-# מפתח IndexNow (בינג) – מותר לגישה למרות חסימת קובצי txt
-<Files "002f933d59c821a8b9c762d51312c15e.txt">
-  <IfModule mod_authz_core.c>
-    Require all granted
-  </IfModule>
-</Files>
 
 # אבטחה בסיסית
 <IfModule mod_headers.c>

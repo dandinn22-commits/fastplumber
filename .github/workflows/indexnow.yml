@@ -15,7 +15,7 @@ jobs:
       - name: Submit sitemap URLs to IndexNow
         env:
           HOST: plumberinsecond.com
-          KEY: 002f933d59c821a8b9c762d51312c15e
+          KEY: 8cee569309c1a9c934da103d0adc08a6
         run: |
           set -e
           # בדיקה שקובץ המפתח זמין באתר
