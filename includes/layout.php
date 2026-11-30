@@ -178,6 +178,7 @@ function business_schema() {
         'image' => [abs_url('/assets/og-image.jpg')],
         'telephone' => PHONE_INTL,
         'email' => CONTACT_EMAIL,
+        'taxID' => COMPANY_ID,
         'description' => 'אינסטלטור באזור המרכז – פתיחת סתימות, איתור ותיקון נזילות, דודים וברזים. אחריות מלאה וחוזרים אליכם תוך ' . RESPONSE_TIME . '.',
         'priceRange' => '₪₪',
         'address' => ['@type' => 'PostalAddress', 'addressRegion' => 'מחוז המרכז', 'addressCountry' => 'IL'],
@@ -546,7 +547,7 @@ function site_footer() { ?>
 <a href="/<?= $slug ?>/">אינסטלטור <?= e($c['in']) ?></a>
 <?php endforeach; ?>
 </nav>
-<p><?= e(SITE_NAME) ?> · אינסטלציה לבית ולעסק באזור המרכז © <?= date('Y') ?></p>
+<p><?= e(SITE_NAME) ?> · אינסטלציה לבית ולעסק באזור המרכז<?php if (COMPANY_ID): ?> · ח.פ <?= e(COMPANY_ID) ?><?php endif; ?> © <?= date('Y') ?></p>
 <p class="footer-links"><a href="tel:<?= PHONE_TEL ?>" dir="ltr"><?= PHONE_DISPLAY ?></a> · <a href="/accessibility/">הצהרת נגישות</a> · <a href="/privacy/">מדיניות פרטיות</a> · <a href="/biuvit/">ביובית</a> · <a href="/guides/">מדריכים</a><?php foreach (GUIDES as $slug => $t): ?> · <a href="/guides/<?= $slug ?>/"><?= e($t) ?></a><?php endforeach; ?></p>
 </footer>
 <?php }
