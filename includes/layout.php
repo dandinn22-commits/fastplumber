@@ -636,3 +636,23 @@ function home_faqs() {
         ['לאילו ערים אתם מגיעים?', 'ל' . cities_list_text() . '. גרים בעיר אחרת? התקשרו ונבדוק.'],
     ];
 }
+
+/* ---------- מדריכים ---------- */
+
+function guides_section() { ?>
+<section class="guides-home" id="guides">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">מדריכים</div>
+      <h2>מדריכי אינסטלציה לבית</h2>
+      <p>מה אפשר לבדוק לבד, ומתי כבר צריך אינסטלטור</p>
+    </div>
+    <ul class="guides-list guides-grid">
+<?php foreach (GUIDES as $slug => $t): ?>
+      <li><a href="/guides/<?= $slug ?>/"><img src="/assets/guide-<?= $slug ?>.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><strong><?= e($t) ?></strong><span><?= e(GUIDE_BLURBS[$slug] ?? '') ?></span></a></li>
+<?php endforeach; ?>
+    </ul>
+    <p class="guides-more"><a href="/guides/">לכל המדריכים</a></p>
+  </div>
+</section>
+<?php }

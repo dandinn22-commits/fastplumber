@@ -51,6 +51,7 @@ how_section();
 why_section();
 reviews_section();
 areas_section();
+guides_section();
 faq_section($faqs);
 cta_strip();
 contact_section();

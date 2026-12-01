@@ -1572,3 +1572,12 @@ html{scroll-padding-top:52px;}
 .service-card .why-icon{margin:-30px auto 14px;position:relative;border:3px solid #fff;}
 .service-card h3, .service-card p{padding:0 20px;}
 .review-city{font-weight:500;color:var(--ink-soft);}
+
+/* מדריכים בדף הבית ובדפי הערים */
+.guides-home{padding:70px 0 30px;}
+.guides-grid{grid-template-columns:repeat(4,1fr);max-width:1180px;margin:0 auto;}
+.guides-grid strong{font-size:17px;}
+@media (max-width:1000px){.guides-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.guides-grid{grid-template-columns:1fr;}}
+.guides-more{text-align:center;margin-top:22px;font-weight:700;}
+.guides-more a{color:var(--brand-dark);}

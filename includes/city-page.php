@@ -63,6 +63,7 @@ function render_city($slug) {
     why_section();
     reviews_section();
     areas_section($slug);
+    guides_section();
     faq_section($faqs);
     cta_strip();
     contact_section();
