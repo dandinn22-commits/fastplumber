@@ -1581,3 +1581,12 @@ html{scroll-padding-top:52px;}
 @media (max-width:560px){.guides-grid{grid-template-columns:1fr;}}
 .guides-more{text-align:center;margin-top:22px;font-weight:700;}
 .guides-more a{color:var(--brand-dark);}
+
+/* דפי שירות */
+.service-detail-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start;max-width:1080px;margin:0 auto;}
+.service-detail-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 12px 28px rgba(20,24,26,0.16);position:sticky;top:70px;}
+.service-detail .local-text h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px;}
+.service-detail .local-seen li{padding-right:0;}
+@media (max-width:820px){.service-detail-grid{grid-template-columns:1fr;}.service-detail-img{position:static;order:-1;}}
+.service-card h3 a{color:inherit;text-decoration:none;}
+.service-card .service-more{display:inline-block;margin-top:8px;font-weight:700;color:var(--brand-dark);}

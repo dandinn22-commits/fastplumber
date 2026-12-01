@@ -16,6 +16,7 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 # מפת אתר ו-robots דינמיים
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
 
 # כתובות ישנות עם .html (למקרה שמישהו מקשר אליהן)
 RewriteRule ^(accessibility|privacy|thank-you)\.html$ /$1/ [L,R=301]

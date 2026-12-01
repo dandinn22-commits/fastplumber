@@ -20,12 +20,12 @@ const PHONE_INTL    = '+972-53-932-1984';
 const WA_NUMBER     = '972539321984';   // לווטסאפ: 972 + המספר בלי 0 בהתחלה
 
 // לאן נשלחים הלידים מהטפסים (אפשר כמה כתובות, מופרדות בפסיק)
-const LEAD_EMAIL = 'dandinn22@gmail.com';
+const LEAD_EMAIL = 'plumberinsec@gmail.com,dandinn22@gmail.com';
 // כתובת השולח של מיילי הלידים. מומלץ כתובת על הדומיין של האתר (למשל leads@הדומיין),
 // כי הוסטינגר שולח בצורה אמינה יותר מכתובת של הדומיין עצמו. אם ריק – no-reply@הדומיין.
 const MAIL_FROM = '';
 // כתובת המייל שמופיעה בהצהרת הנגישות ובמדיניות הפרטיות
-const CONTACT_EMAIL = 'dandinn22@gmail.com';
+const CONTACT_EMAIL = 'plumberinsec@gmail.com';
 // רכז/ת נגישות (שם פרטי)
 const ACCESSIBILITY_CONTACT = 'רואי';
 

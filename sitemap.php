@@ -5,6 +5,7 @@ header('Content-Type: application/xml; charset=utf-8');
 $urls = ['/' => '1.0'];
 foreach (CITIES as $slug => $c) $urls["/$slug/"] = '0.8';
 $urls['/biuvit/'] = '0.8';
+foreach (['drain-unblocking','boiler-repair','toilet-cistern','faucets','pipe-repair'] as $sv) $urls["/$sv/"] = '0.9';
 $urls['/guides/'] = '0.6';
 foreach (GUIDES as $slug => $t) $urls["/guides/$slug/"] = '0.6';
 $urls['/accessibility/'] = '0.2';

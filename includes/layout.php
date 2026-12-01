@@ -341,12 +341,12 @@ function lead_form($formId, $prefix, $source, $card = false) {
 
 function services() {
     return [
-        ['icon' => 'drain',  'title' => 'פתיחת סתימות',          'text' => 'כיורים, מקלחות, אסלות וקווי ביוב – פותחים את הסתימה ובודקים למה היא נוצרה.', 'guide' => 'blocked-drain', 'alt' => 'אינסטלטור פותח סתימה בכיור המטבח עם קפיץ חשמלי'],
+        ['icon' => 'drain',  'title' => 'פתיחת סתימות',          'text' => 'כיורים, מקלחות, אסלות וקווי ביוב – פותחים את הסתימה ובודקים למה היא נוצרה.', 'guide' => 'blocked-drain', 'alt' => 'אינסטלטור פותח סתימה בכיור המטבח עם קפיץ חשמלי', 'page' => 'drain-unblocking'],
         ['icon' => 'leak',   'title' => 'איתור ותיקון נזילות',    'text' => 'מאתרים את מקור הנזילה ופותחים רק את מה שצריך, כדי לחסוך שבירה מיותרת.', 'guide' => 'water-leak', 'alt' => 'איתור נזילה בקיר חדר רחצה עם מצלמה תרמית'],
-        ['icon' => 'faucet', 'title' => 'ברזים וסוללות',          'text' => 'תיקון ברז מטפטף, החלפת סוללה במטבח או במקלחת, והתקנת ברזים חדשים.', 'guide' => '', 'alt' => 'התקנת ברז חדש במטבח'],
-        ['icon' => 'heater', 'title' => 'תיקוני דודים',              'text' => 'תיקון דודי שמש ודודי חשמל: גוף חימום, תרמוסטט, ברזי דוד וצנרת הדוד. קודם מאתרים את התקלה, ואז מתקנים.', 'guide' => 'water-heater', 'alt' => 'תיקון גוף חימום בדוד חשמל במרפסת שירות'],
-        ['icon' => 'toilet', 'title' => 'אסלות וניאגרות',          'text' => 'ניאגרה שלא מפסיקה לזרום, אסלה שזזה או דולפת, והתקנת אסלה חדשה.', 'guide' => '', 'alt' => 'תיקון מנגנון הניאגרה באסלה'],
-        ['icon' => 'pipe',   'title' => 'צנרת ושיפוצים',           'text' => 'החלפת צנרת ישנה, הכנה למטבח או לאמבטיה חדשים, וחיבור כלים סניטריים.', 'guide' => 'renovation-plumbing', 'alt' => 'החלפת קטע צנרת ישן בתוך קיר'],
+        ['icon' => 'faucet', 'title' => 'ברזים וסוללות',          'text' => 'תיקון ברז מטפטף, החלפת סוללה במטבח או במקלחת, והתקנת ברזים חדשים.', 'guide' => '', 'alt' => 'התקנת ברז חדש במטבח', 'page' => 'faucets'],
+        ['icon' => 'heater', 'title' => 'תיקוני דודים',              'text' => 'תיקון דודי שמש ודודי חשמל: גוף חימום, תרמוסטט, ברזי דוד וצנרת הדוד. קודם מאתרים את התקלה, ואז מתקנים.', 'guide' => 'water-heater', 'alt' => 'תיקון גוף חימום בדוד חשמל במרפסת שירות', 'page' => 'boiler-repair'],
+        ['icon' => 'toilet', 'title' => 'אסלות וניאגרות',          'text' => 'ניאגרה שלא מפסיקה לזרום, אסלה שזזה או דולפת, והתקנת אסלה חדשה.', 'guide' => '', 'alt' => 'תיקון מנגנון הניאגרה באסלה', 'page' => 'toilet-cistern'],
+        ['icon' => 'pipe',   'title' => 'צנרת ושיפוצים',           'text' => 'החלפת צנרת ישנה, הכנה למטבח או לאמבטיה חדשים, וחיבור כלים סניטריים.', 'guide' => 'renovation-plumbing', 'alt' => 'החלפת קטע צנרת ישן בתוך קיר', 'page' => 'pipe-repair'],
     ];
 }
 
@@ -363,8 +363,9 @@ function services_section($cityIn = '') { ?>
 <div class="why-card service-card">
 <img class="service-img" src="/assets/service-<?= $s['icon'] ?>.webp" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async">
 <div class="why-icon"><?= icon($s['icon']) ?></div>
-<h3><?= e($s['title']) ?></h3>
+<h3><?php if (!empty($s['page'])): ?><a href="/<?= $s['page'] ?>/"><?= e($s['title']) ?></a><?php else: ?><?= e($s['title']) ?><?php endif; ?></h3>
 <p><?= e($s['text']) ?><?php if ($s['guide']): ?> <a href="/guides/<?= $s['guide'] ?>/">למדריך</a><?php endif; ?></p>
+<?php if (!empty($s['page'])): ?><a class="service-more" href="/<?= $s['page'] ?>/">פרטים על השירות ←</a><?php endif; ?>
 </div>
 <?php endforeach; ?>
 </div>
@@ -548,6 +549,7 @@ function site_footer() { ?>
 <?php endforeach; ?>
 </nav>
 <p><?= e(SITE_NAME) ?> · אינסטלציה לבית ולעסק באזור המרכז<?php if (COMPANY_ID): ?> · ח.פ <?= e(COMPANY_ID) ?><?php endif; ?> © <?= date('Y') ?></p>
+<p class="footer-links"><?php foreach (services() as $sv): if (!empty($sv['page'])): ?><a href="/<?= $sv['page'] ?>/"><?= e($sv['title']) ?></a> · <?php endif; endforeach; ?></p>
 <p class="footer-links"><a href="tel:<?= PHONE_TEL ?>" dir="ltr"><?= PHONE_DISPLAY ?></a> · <a href="/accessibility/">הצהרת נגישות</a> · <a href="/privacy/">מדיניות פרטיות</a> · <a href="/biuvit/">ביובית</a> · <a href="/guides/">מדריכים</a><?php foreach (GUIDES as $slug => $t): ?> · <a href="/guides/<?= $slug ?>/"><?= e($t) ?></a><?php endforeach; ?></p>
 </footer>
 <?php }
