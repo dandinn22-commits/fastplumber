@@ -1,3 +1,11 @@
+/* ===== גופנים מאוחסנים באתר עצמו (בלי בקשה לשרתי גוגל – טעינה מהירה יותר בנייד) ===== */
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:300 900;src:url(/assets/fonts/rubik-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:300 900;src:url(/assets/fonts/rubik-latin-wght-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00D7,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122;}
+@font-face{font-family:'Assistant';font-style:normal;font-display:swap;font-weight:200 800;src:url(/assets/fonts/assistant-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Assistant';font-style:normal;font-display:swap;font-weight:200 800;src:url(/assets/fonts/assistant-latin-wght-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00D7,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122;}
+@font-face{font-family:'Suez One';font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/suez-one-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Suez One';font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/suez-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00D7,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2122;}
+
 :root{
     --brand:#1A8FE3;
     --brand-light:#5CB6F2;
@@ -126,7 +134,7 @@
   .avail-badge{
     display:inline-flex;align-items:center;gap:9px;
     font-family:'Rubik', sans-serif;font-weight:700;font-size:15px;
-    color:#fff;background:#1F8A4C;
+    color:#fff;background:#1A7F46;
     border:1px solid rgba(255,255,255,0.28);
     padding:7px 18px;border-radius:999px;margin-bottom:12px;
     box-shadow:0 4px 14px rgba(0,0,0,0.25);
@@ -441,12 +449,12 @@
   .form-wa{
     display:flex;align-items:center;justify-content:center;gap:9px;
     width:100%;margin-top:20px;padding:13px 16px;border-radius:14px;
-    background:#25D366;color:#FFFFFF;text-decoration:none;
+    background:#1A7F46;color:#FFFFFF;text-decoration:none;
     font-family:'Rubik', sans-serif;font-weight:700;font-size:16px;
-    box-shadow:0 5px 0 #128C4A;transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 5px 0 #0F5E33;transition:transform .15s ease, box-shadow .15s ease;
   }
-  .form-wa:hover{transform:translateY(-2px);box-shadow:0 7px 0 #128C4A;}
-  .form-wa:active{transform:translateY(3px);box-shadow:0 2px 0 #128C4A;}
+  .form-wa:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0F5E33;}
+  .form-wa:active{transform:translateY(3px);box-shadow:0 2px 0 #0F5E33;}
   .form-err{display:none;margin-top:12px;padding:11px 12px;border-radius:12px;background:#FFF4E5;color:var(--ink);font-size:15px;text-align:center;line-height:1.5;}
 
   .success-msg{
@@ -789,23 +797,25 @@
   .carousel-dots{
     display:flex;
     justify-content:center;
-    gap:8px;
+    gap:2px;
     margin-top:26px;
   }
   .carousel-dot{
-    width:8px;height:8px;
-    border-radius:50%;
-    background:var(--line);
+    width:24px;height:24px;
+    background:none;
     border:none;
     padding:0;
     cursor:pointer;
-    transition:width .2s ease, background .2s ease;
+    position:relative;
+    transition:width .2s ease;
   }
-  .carousel-dot.active{
-    background:var(--brand);
-    width:22px;
-    border-radius:5px;
+  .carousel-dot::before{
+    content:"";position:absolute;top:8px;bottom:8px;left:8px;right:8px;
+    border-radius:50%;background:var(--line);
+    transition:background .2s ease;
   }
+  .carousel-dot.active{width:30px;}
+  .carousel-dot.active::before{background:var(--brand);left:4px;right:4px;border-radius:5px;}
   .carousel-arrow.hidden,
   .carousel-dots.hidden{
     display:none;
@@ -1034,8 +1044,8 @@
   .sticky-btn:active{transform:scale(0.97);}
   .sticky-btn svg{width:28px;height:28px;}
   .whatsapp-btn{
-    background:#25D366;
-    border:2px solid #1DA851;
+    background:#1A7F46;
+    border:2px solid #146B3A;
     box-shadow:0 8px 20px rgba(37,211,102,0.45);
   }
   .call-sticky-btn{
@@ -1371,7 +1381,7 @@ img.work-photo{display:block;}
   display:inline-block;padding:12px 20px;border-radius:14px;text-decoration:none;
   font-family:'Rubik',sans-serif;font-weight:700;font-size:16px;
 }
-.article-cta .a-wa{background:#25D366;color:#fff;box-shadow:0 4px 0 #128C4B;}
+.article-cta .a-wa{background:#1A7F46;color:#fff;box-shadow:0 4px 0 #0F5E33;}
 .article-cta .a-call{background:var(--brand);color:var(--ink);box-shadow:0 4px 0 var(--brand-dark);}
 .article-meta{font-size:14px;color:var(--ink-soft);}
 .faq-more{text-align:center;margin-top:22px;font-weight:600;}
@@ -1499,7 +1509,7 @@ html{scroll-padding-top:52px;}
 .hero-sub{background:rgba(255,255,255,0.94);border-radius:22px;box-shadow:0 8px 22px rgba(20,24,26,0.22);}
 .logo-wrap{background:#fff;}
 .logo-wrap img{object-fit:contain;}
-.field .optional{font-weight:500;color:rgba(20,24,26,0.5);font-size:.9em;}
+.field .optional{font-weight:500;color:#5f6366;font-size:.9em;}
 .field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%2314181A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:16px;padding-left:40px;cursor:pointer;}
 .form-wa svg{flex:none;}
 .services-grid{grid-template-columns:repeat(3,1fr);}

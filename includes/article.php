@@ -26,7 +26,7 @@ function render_article(array $a) {
 <nav class="breadcrumb" aria-label="מיקום באתר" style="text-align:right"><a href="/">דף הבית</a> / <a href="/guides/">מדריכים</a> / <span><?= e($a['title']) ?></span></nav>
 <h1><?= e($a['h1']) ?></h1>
 <p class="article-meta">מאת צוות <?= e(SITE_NAME) ?></p>
-<img class="article-hero-img" src="/assets/guide-<?= e($a['slug']) ?>.webp" alt="" width="1200" height="675" decoding="async">
+<img class="article-hero-img" src="/assets/guide-<?= e($a['slug']) ?>.webp" srcset="/assets/guide-<?= e($a['slug']) ?>-sm.webp 600w, /assets/guide-<?= e($a['slug']) ?>.webp 1200w" sizes="(max-width: 800px) 100vw, 760px" alt="" fetchpriority="high" width="1200" height="675" decoding="async">
 <p class="lead"><?= e($a['lead']) ?></p>
 <nav class="article-toc" aria-label="תוכן המדריך"><p>במדריך:</p><ol>
 <?php foreach ($a['toc'] as $id => $t): ?><li><a href="#<?= e($id) ?>"><?= e($t) ?></a></li><?php endforeach; ?>

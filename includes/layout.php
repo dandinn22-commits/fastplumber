@@ -110,7 +110,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'adsId' => GOOGLE_ADS_ID, 'ga4Id' => GA4_ID, 'labels' => ADS_LABELS,
     'sheetUrl' => SHEET_BACKUP_URL, 'wa' => WA_NUMBER, 'phone' => PHONE_DISPLAY, 'phoneTel' => PHONE_TEL,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
-<script src="/assets/tracking.js"></script>
+<script src="/assets/tracking.js?v=<?= @filemtime(__DIR__ . '/../assets/tracking.js') ?>" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($title) ?></title>
 <?php if ($desc): ?><meta name="description" content="<?= e($desc) ?>">
@@ -136,14 +136,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<?php if (!empty($p['preload_hero'])): ?><link rel="preload" as="image" href="/assets/hero-tall.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
+<?php if (!empty($p['preload_hero'])): ?><link rel="preload" as="image" href="/assets/hero-tall.webp" imagesrcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall.webp 900w" imagesizes="100vw" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-wide.webp" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <?php endif; ?>
 <?php foreach ($p['schema'] ?? [] as $s) json_ld($s); ?>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Assistant:wght@400;500;600;700&family=Suez+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=<?= @filemtime(__DIR__ . '/../assets/site.css') ?>">
+<link rel="preload" as="font" href="/assets/fonts/rubik-hebrew-wght-normal.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/assistant-hebrew-wght-normal.woff2" type="font/woff2" crossorigin>
+<style><?= inline_css() ?></style>
 </head>
 <body<?= !empty($p['body_class']) ? ' class="' . e($p['body_class']) . '"' : '' ?>>
 <?php if (GTM_ID): ?>
@@ -156,7 +155,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 
 function top_call_bar() { ?>
-<a href="tel:<?= PHONE_TEL ?>" class="top-call-bar" aria-label="התקשרו אלינו <?= PHONE_DISPLAY ?>"><span class="top-call-icon" aria-hidden="true"><?= phone_icon() ?></span><span class="top-call-text">התקשרו עכשיו</span><span class="top-call-number" dir="ltr"><?= PHONE_DISPLAY ?></span></a>
+<a href="tel:<?= PHONE_TEL ?>" class="top-call-bar"><span class="top-call-icon" aria-hidden="true"><?= phone_icon() ?></span><span class="top-call-text">התקשרו עכשיו</span><span class="top-call-number" dir="ltr"><?= PHONE_DISPLAY ?></span></a>
 <?php }
 
 /* ---------- סכמות ---------- */
@@ -259,13 +258,31 @@ function hero_buttons($formAnchor = '#quoteForm') { ?>
     </div>
 <?php }
 
+/* ---------- עיצוב מוטמע בדף (חוסך בקשה נוספת – הדף מוצג מהר יותר בנייד) ---------- */
+
+function inline_css() {
+    static $css = null;
+    if ($css !== null) return $css;
+    $src = __DIR__ . '/../assets/site.css';
+    $cache = __DIR__ . '/../data/site.min.css';
+    if (is_file($cache) && filemtime($cache) >= filemtime($src)) return $css = file_get_contents($cache);
+    $c = file_get_contents($src);
+    $c = preg_replace('~/\*.*?\*/~s', '', $c);
+    $c = preg_replace('~\s+~', ' ', $c);
+    $c = preg_replace('~\s*([{};,>])\s*~', '$1', $c);
+    $c = str_replace(';}', '}', $c);
+    $c = str_replace('</', '<\\/', trim($c));
+    @file_put_contents($cache, $c);
+    return $css = $c;
+}
+
 /* ---------- גיבור (חלק עליון) ---------- */
 
 function hero($line1, $line2, $sub) { ?>
 <section class="hero">
   <picture>
     <source media="(min-width: 861px)" srcset="/assets/hero-wide.webp" type="image/webp">
-    <img class="hero-bg" src="/assets/hero-tall.webp" alt="" width="900" height="1600" fetchpriority="high" decoding="async">
+    <img class="hero-bg" src="/assets/hero-tall.webp" srcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall.webp 900w" sizes="100vw" alt="" width="900" height="1600" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-veil"></div>
   <div class="call-float" id="callFloat">
@@ -365,7 +382,7 @@ function services_section($cityIn = '') { ?>
 <div class="why-grid services-grid">
 <?php foreach (services() as $s): ?>
 <div class="why-card service-card">
-<img class="service-img" src="/assets/service-<?= $s['icon'] ?>.webp" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async">
+<img class="service-img" src="/assets/service-<?= $s['icon'] ?>.webp" srcset="/assets/service-<?= $s['icon'] ?>-sm.webp 480w, /assets/service-<?= $s['icon'] ?>.webp 800w" sizes="(max-width: 600px) 92vw, 380px" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async">
 <div class="why-icon"><?= icon($s['icon']) ?></div>
 <h3><?php if (!empty($s['page'])): ?><a href="/<?= $s['page'] ?>/"><?= e($s['title']) ?></a><?php else: ?><?= e($s['title']) ?><?php endif; ?></h3>
 <p><?= e($s['text']) ?><?php if ($s['guide']): ?> <a href="/guides/<?= $s['guide'] ?>/">למדריך</a><?php endif; ?></p>
@@ -525,9 +542,9 @@ function contact_section() { ?>
 
 function sticky_actions($anchor = '#quoteForm') { ?>
 <div class="sticky-actions">
-  <a href="<?= $anchor ?>" class="sticky-btn quote-sticky-btn" aria-label="קבלת הצעת מחיר בחינם"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sticky-label">הצעת מחיר</span></a>
-  <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="sticky-btn whatsapp-btn" aria-label="שליחת הודעה בוואטסאפ" title="דברו איתנו בוואטסאפ"><?= wa_icon() ?><span class="sticky-label">וואטסאפ</span></a>
-  <a href="tel:<?= PHONE_TEL ?>" class="sticky-btn call-sticky-btn" aria-label="חייגו אלינו עכשיו" title="התקשרו עכשיו"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5c-1.5 0-2.5 1.2-2.3 2.7.6 4.6 2.9 8.9 6.3 12.3 3.4 3.4 7.7 5.7 12.3 6.3 1.5.2 2.7-.8 2.7-2.3v-2.6c0-1-.7-1.9-1.7-2.1l-3.6-.9c-.8-.2-1.7.1-2.2.8l-.9 1.2a15 15 0 0 1-6.9-6.9l1.2-.9c.7-.5 1-1.4.8-2.2l-.9-3.6c-.2-1-1.1-1.7-2.1-1.7H6.5Z" fill="currentColor"/></svg><span class="sticky-label">חייגו עכשיו</span></a>
+  <a href="<?= $anchor ?>" class="sticky-btn quote-sticky-btn" aria-label="הצעת מחיר בחינם"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sticky-label">הצעת מחיר</span></a>
+  <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="sticky-btn whatsapp-btn" aria-label="וואטסאפ – שליחת הודעה" title="דברו איתנו בוואטסאפ"><?= wa_icon() ?><span class="sticky-label">וואטסאפ</span></a>
+  <a href="tel:<?= PHONE_TEL ?>" class="sticky-btn call-sticky-btn" aria-label="חייגו עכשיו" title="התקשרו עכשיו"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5c-1.5 0-2.5 1.2-2.3 2.7.6 4.6 2.9 8.9 6.3 12.3 3.4 3.4 7.7 5.7 12.3 6.3 1.5.2 2.7-.8 2.7-2.3v-2.6c0-1-.7-1.9-1.7-2.1l-3.6-.9c-.8-.2-1.7.1-2.2.8l-.9 1.2a15 15 0 0 1-6.9-6.9l1.2-.9c.7-.5 1-1.4.8-2.2l-.9-3.6c-.2-1-1.1-1.7-2.1-1.7H6.5Z" fill="currentColor"/></svg><span class="sticky-label">חייגו עכשיו</span></a>
 </div>
 <?php }
 
@@ -618,12 +635,12 @@ function photos_section() { ?>
       <p>מהמטבח וחדר הרחצה ועד הדוד על הגג</p>
     </div>
     <div class="photo-strip">
-      <figure><img src="/assets/photo-drain.webp" alt="אינסטלטור פותח סתימה בכיור בחדר רחצה" width="1200" height="900" loading="lazy" decoding="async"><figcaption>פתיחת סתימות</figcaption></figure>
-      <figure><img src="/assets/photo-leak.webp" alt="בדיקת רטיבות בקיר עם מד לחות" width="1200" height="900" loading="lazy" decoding="async"><figcaption>איתור נזילות</figcaption></figure>
-      <figure><img src="/assets/photo-heater.webp" alt="בדיקת דוד שמש על גג בניין" width="1200" height="900" loading="lazy" decoding="async"><figcaption>תיקוני דודים</figcaption></figure>
-      <figure><img src="/assets/photo-shower.webp" alt="התקנת סוללה במקלחת" width="1200" height="900" loading="lazy" decoding="async"><figcaption>ברזים וסוללות</figcaption></figure>
-      <figure><img src="/assets/photo-toilet.webp" alt="התקנת אסלה תלויה בחדר רחצה משופץ" width="1200" height="900" loading="lazy" decoding="async"><figcaption>אסלות ושיפוצים</figcaption></figure>
-      <figure><img src="/assets/photo-kitchen.webp" alt="תיקון צנרת מתחת לכיור במטבח" width="1200" height="900" loading="lazy" decoding="async"><figcaption>תיקוני צנרת</figcaption></figure>
+      <figure><img src="/assets/photo-drain.webp" srcset="/assets/photo-drain-sm.webp 600w, /assets/photo-drain.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="אינסטלטור פותח סתימה בכיור בחדר רחצה" width="1200" height="900" loading="lazy" decoding="async"><figcaption>פתיחת סתימות</figcaption></figure>
+      <figure><img src="/assets/photo-leak.webp" srcset="/assets/photo-leak-sm.webp 600w, /assets/photo-leak.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="בדיקת רטיבות בקיר עם מד לחות" width="1200" height="900" loading="lazy" decoding="async"><figcaption>איתור נזילות</figcaption></figure>
+      <figure><img src="/assets/photo-heater.webp" srcset="/assets/photo-heater-sm.webp 600w, /assets/photo-heater.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="בדיקת דוד שמש על גג בניין" width="1200" height="900" loading="lazy" decoding="async"><figcaption>תיקוני דודים</figcaption></figure>
+      <figure><img src="/assets/photo-shower.webp" srcset="/assets/photo-shower-sm.webp 600w, /assets/photo-shower.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="התקנת סוללה במקלחת" width="1200" height="900" loading="lazy" decoding="async"><figcaption>ברזים וסוללות</figcaption></figure>
+      <figure><img src="/assets/photo-toilet.webp" srcset="/assets/photo-toilet-sm.webp 600w, /assets/photo-toilet.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="התקנת אסלה תלויה בחדר רחצה משופץ" width="1200" height="900" loading="lazy" decoding="async"><figcaption>אסלות ושיפוצים</figcaption></figure>
+      <figure><img src="/assets/photo-kitchen.webp" srcset="/assets/photo-kitchen-sm.webp 600w, /assets/photo-kitchen.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" alt="תיקון צנרת מתחת לכיור במטבח" width="1200" height="900" loading="lazy" decoding="async"><figcaption>תיקוני צנרת</figcaption></figure>
     </div>
   </div>
 </section>
@@ -656,7 +673,7 @@ function guides_section() { ?>
     </div>
     <ul class="guides-list guides-grid">
 <?php foreach (GUIDES as $slug => $t): ?>
-      <li><a href="/guides/<?= $slug ?>/"><img src="/assets/guide-<?= $slug ?>.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><strong><?= e($t) ?></strong><span><?= e(GUIDE_BLURBS[$slug] ?? '') ?></span></a></li>
+      <li><a href="/guides/<?= $slug ?>/"><img src="/assets/guide-<?= $slug ?>.webp" srcset="/assets/guide-<?= $slug ?>-sm.webp 600w, /assets/guide-<?= $slug ?>.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="1200" height="675" loading="lazy" decoding="async"><strong><?= e($t) ?></strong><span><?= e(GUIDE_BLURBS[$slug] ?? '') ?></span></a></li>
 <?php endforeach; ?>
     </ul>
     <p class="guides-more"><a href="/guides/">לכל המדריכים</a></p>
