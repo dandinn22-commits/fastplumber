@@ -96,10 +96,14 @@ function page_head(array $p) {
 <meta charset="UTF-8">
 <?php if (GTM_ID): ?>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+<script>/* נטען אחרי שהדף מוצג, כדי לא לעכב את התמונה הראשית בנייד. אירועים שקורים לפני כן נשמרים בתור ונשלחים כשהוא נטען */
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var done=false;function go(){if(done)return;done=true;
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+if(d.readyState==='complete'){setTimeout(go,0);}else{w.addEventListener('load',function(){setTimeout(go,0);});}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});
+setTimeout(go,4000);
 })(window,document,'script','dataLayer','<?= e(GTM_ID) ?>');</script>
 <!-- End Google Tag Manager -->
 <?php endif; ?>
@@ -136,7 +140,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<?php if (!empty($p['preload_hero'])): ?><link rel="preload" as="image" href="/assets/hero-tall.webp" imagesrcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall.webp 900w" imagesizes="100vw" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
+<?php if (!empty($p['preload_hero'])): ?><link rel="preload" as="image" href="/assets/hero-tall.webp" imagesrcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall-md.webp 760w, /assets/hero-tall.webp 900w" imagesizes="100vw" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-wide.webp" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
 <?php endif; ?>
 <?php foreach ($p['schema'] ?? [] as $s) json_ld($s); ?>
@@ -282,7 +286,7 @@ function hero($line1, $line2, $sub) { ?>
 <section class="hero">
   <picture>
     <source media="(min-width: 861px)" srcset="/assets/hero-wide.webp" type="image/webp">
-    <img class="hero-bg" src="/assets/hero-tall.webp" srcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall.webp 900w" sizes="100vw" alt="" width="900" height="1600" fetchpriority="high" decoding="async">
+    <img class="hero-bg" src="/assets/hero-tall.webp" srcset="/assets/hero-tall-sm.webp 600w, /assets/hero-tall-md.webp 760w, /assets/hero-tall.webp 900w" sizes="100vw" alt="" width="900" height="1600" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-veil"></div>
   <div class="call-float" id="callFloat">
@@ -382,7 +386,7 @@ function services_section($cityIn = '') { ?>
 <div class="why-grid services-grid">
 <?php foreach (services() as $s): ?>
 <div class="why-card service-card">
-<img class="service-img" src="/assets/service-<?= $s['icon'] ?>.webp" srcset="/assets/service-<?= $s['icon'] ?>-sm.webp 480w, /assets/service-<?= $s['icon'] ?>.webp 800w" sizes="(max-width: 600px) 92vw, 380px" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async">
+<img class="service-img" src="/assets/service-<?= $s['icon'] ?>.webp" srcset="/assets/service-<?= $s['icon'] ?>-sm.webp 480w, /assets/service-<?= $s['icon'] ?>-md.webp 640w, /assets/service-<?= $s['icon'] ?>.webp 800w" sizes="(max-width: 600px) 88vw, 380px" alt="<?= e($s['alt']) ?>" width="800" height="600" loading="lazy" decoding="async">
 <div class="why-icon"><?= icon($s['icon']) ?></div>
 <h3><?php if (!empty($s['page'])): ?><a href="/<?= $s['page'] ?>/"><?= e($s['title']) ?></a><?php else: ?><?= e($s['title']) ?><?php endif; ?></h3>
 <p><?= e($s['text']) ?><?php if ($s['guide']): ?> <a href="/guides/<?= $s['guide'] ?>/">למדריך</a><?php endif; ?></p>

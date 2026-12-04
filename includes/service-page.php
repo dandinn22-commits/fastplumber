@@ -46,7 +46,7 @@ function render_service($slug) {
 </ul>
 <p>כדאי לקרוא גם: <a href="/guides/<?= e($s['guide']) ?>/"><?= e(GUIDES[$s['guide']]) ?></a>.</p>
 </div>
-<img class="service-detail-img" src="/assets/<?= e($s['img']) ?>.webp" srcset="/assets/<?= e($s['img']) ?>-sm.webp 480w, /assets/<?= e($s['img']) ?>.webp 800w" sizes="(max-width: 700px) 92vw, 520px" alt="<?= e($s['name']) ?> – <?= e(SITE_NAME) ?>" width="800" height="600" loading="lazy" decoding="async">
+<img class="service-detail-img" src="/assets/<?= e($s['img']) ?>.webp" srcset="/assets/<?= e($s['img']) ?>-sm.webp 480w, /assets/<?= e($s['img']) ?>-md.webp 640w, /assets/<?= e($s['img']) ?>.webp 800w" sizes="(max-width: 700px) 92vw, 520px" alt="<?= e($s['name']) ?> – <?= e(SITE_NAME) ?>" width="800" height="600" loading="lazy" decoding="async">
 </div>
 </div>
 </section>
