@@ -13,7 +13,7 @@ function render_article(array $a) {
         'author' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => abs_url('/')],
         'publisher' => ['@type' => 'Organization', 'name' => SITE_NAME, 'logo' => ['@type' => 'ImageObject', 'url' => abs_url('/assets/logo-512.png')]],
         'datePublished' => '2026-11-01',
-        'dateModified' => '2026-11-01',
+        'dateModified' => $a['modified'] ?? '2026-11-01',
         'mainEntityOfPage' => abs_url($path),
         'inLanguage' => 'he',
     ];
