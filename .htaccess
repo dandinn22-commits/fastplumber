@@ -26,8 +26,9 @@ RewriteRule ^(includes|data|raw|\.git)(/|$) - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
 </IfModule>
 
-# קובץ המפתח של IndexNow (בינג) חייב להיות פתוח – כל שאר קבצי הטקסט חסומים
-<FilesMatch "^(?!8cee569309c1a9c934da103d0adc08a6\.txt$).*\.(csv|txt|md|log|sh|yml)$">
+# קובץ המפתח של IndexNow (בינג), robots.txt ו-llms.txt חייבים להיות פתוחים – כל שאר קבצי הטקסט חסומים.
+# (החסימה נבדקת לפני ההפניה ל-robots.php ול-llms.php, ולכן צריך להחריג גם אותם)
+<FilesMatch "^(?!(?:8cee569309c1a9c934da103d0adc08a6|robots|llms)\.txt$).*\.(csv|txt|md|log|sh|yml)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
