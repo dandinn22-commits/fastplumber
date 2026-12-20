@@ -2,6 +2,18 @@
 /* תבנית למדריך. $a: slug, title, h1, desc, lead, toc[id=>title], body (HTML), faq[[q,a]] */
 require_once __DIR__ . '/layout.php';
 
+// דף השירות שמתאים לכל מדריך (קישור בסוף המדריך). מדריך שלא ברשימה – בלי קישור.
+const GUIDE_SERVICE = [
+    'blocked-drain'       => ['drain-unblocking', 'פתיחת סתימות בכיור, באסלה ובמקלחת'],
+    'water-heater'        => ['boiler-repair', 'תיקון דוד שמש ודוד חשמל'],
+    'renovation-plumbing' => ['pipe-repair', 'תיקון והחלפת צנרת, כולל הכנה לשיפוץ'],
+    'sewer-smell'         => ['biuvit', 'ביובית ושטיפת קווי ביוב'],
+    'concealed-cistern'   => ['toilet-cistern', 'תיקון ניאגרה סמויה ואסלות'],
+    'when-sewer-truck'    => ['biuvit', 'ביובית ופתיחת סתימות בקו הראשי'],
+    'burst-pipe'          => ['pipe-repair', 'תיקון פיצוץ צינור והחלפת צנרת'],
+    'dripping-tap'        => ['faucets', 'תיקון והחלפת ברזים וסוללות'],
+];
+
 function render_article(array $a) {
     $path = '/guides/' . $a['slug'] . '/';
     $schemaArticle = [
@@ -13,7 +25,7 @@ function render_article(array $a) {
         'author' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => abs_url('/')],
         'publisher' => ['@type' => 'Organization', 'name' => SITE_NAME, 'logo' => ['@type' => 'ImageObject', 'url' => abs_url('/assets/logo-512.png')]],
         'datePublished' => '2026-11-01',
-        'dateModified' => '2026-11-01',
+        'dateModified' => $a['modified'] ?? '2026-11-01',
         'mainEntityOfPage' => abs_url($path),
         'inLanguage' => 'he',
     ];
@@ -36,6 +48,9 @@ function render_article(array $a) {
 <?php if (!empty($a['faq'])): ?>
 <h2 id="faq">שאלות נפוצות</h2>
 <?php faq_items($a['faq']); ?>
+<?php endif; ?>
+<?php if (isset(GUIDE_SERVICE[$a['slug']])): [$svcSlug, $svcText] = GUIDE_SERVICE[$a['slug']]; ?>
+<p>השירות שלנו בנושא: <a href="/<?= e($svcSlug) ?>/"><?= e($svcText) ?></a> – מחיר מראש ואחריות מלאה.</p>
 <?php endif; ?>
 <nav class="article-related" aria-label="מדריכים נוספים"><p>מדריכים נוספים:</p><ul>
 <?php foreach (GUIDES as $slug => $t): if ($slug === $a['slug']) continue; ?><li><a href="/guides/<?= $slug ?>/"><?= e($t) ?></a></li><?php endforeach; ?>
