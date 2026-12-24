@@ -19,7 +19,8 @@ page_head(['title' => 'תודה שהשארתם פרטים – ' . SITE_NAME, 'pa
   </div>
 </main>
 <script>
-(function(){
+/* רץ אחרי שקובץ המעקב (שנטען ב-defer) כבר מוכן, כדי שהליד יירשם כהמרה */
+document.addEventListener('DOMContentLoaded', function(){
   try {
     var name = sessionStorage.getItem('lead_name') || '';
     var sent = sessionStorage.getItem('lead_sent') === '1';
@@ -33,8 +34,9 @@ page_head(['title' => 'תודה שהשארתם פרטים – ' . SITE_NAME, 'pa
       if (window.trackConversion) trackConversion('form');
     }
   } catch(e) {}
-})();
+});
 </script>
+<script src="/assets/site.js?v=<?= @filemtime(__DIR__ . '/../assets/site.js') ?>"></script>
 <script src="/lead-alerts.js?v=1" data-brand="אינסטלטור ברגע" defer></script>
 </body>
 </html>

@@ -24,7 +24,8 @@ function render_service($slug) {
         'preload_hero' => true,
         'schema' => [$service, breadcrumb_schema(['דף הבית' => '/', $s['name'] => $path]), faq_schema($faqs)],
     ]);
-    hero($s['h1a'], $s['h1b'], $s['sub']);
+    $issues = ['drain-unblocking' => 'סתימה', 'boiler-repair' => 'דוד מים', 'toilet-cistern' => 'אסלה / ניאגרה', 'faucets' => 'ברז או סוללה', 'pipe-repair' => 'שיפוץ או החלפת צנרת'];
+    hero($s['h1a'], $s['h1b'], $s['sub'], $issues[$slug] ?? '');
     ?>
 <section class="local service-detail" id="details">
 <div class="container">

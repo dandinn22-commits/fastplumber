@@ -16,7 +16,7 @@
     var btn = form.querySelector('button[type=submit]');
     var nameEl = form.querySelector('input[name="name"]');
     var phoneEl = form.querySelector('input[name="phone"]');
-    var issueEl = form.querySelector('select[name="issue"]');
+    var issueEl = form.querySelector('[name="issue"]');
     var hp = form.querySelector('input[name="website"]');
     var errBox = form.querySelector('.form-error');
     var phoneErr = document.getElementById(phoneEl.id + 'Err');
@@ -95,6 +95,19 @@
 
   var forms = document.querySelectorAll('form[action="/lead.php"]');
   for (var i = 0; i < forms.length; i++) handleLeadForm(forms[i]);
+
+  // ===== תפריט ניווט בנייד =====
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') { mainNav.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 
   var callFloatClose = document.getElementById('callFloatClose');
   if (callFloatClose) callFloatClose.addEventListener('click', function(){
