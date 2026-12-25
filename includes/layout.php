@@ -431,7 +431,7 @@ function services() {
         ['icon' => 'drain',  'emoji' => '🪠', 'title' => 'פתיחת סתימות',      'text' => 'כיורים, מקלחות, אסלות וקווי ביוב – פותחים את הסתימה ובודקים למה היא נוצרה.', 'guide' => 'blocked-drain', 'page' => 'drain-unblocking'],
         ['icon' => 'heater', 'emoji' => '🔥', 'title' => 'תיקוני דודים',      'text' => 'דודי שמש ודודי חשמל: גוף חימום, תרמוסטט, ברזי דוד וצנרת הדוד.', 'guide' => 'water-heater', 'page' => 'boiler-repair'],
         ['icon' => 'toilet', 'emoji' => '🚽', 'title' => 'אסלות וניאגרות',    'text' => 'ניאגרה שלא מפסיקה לזרום, ניאגרה סמויה, אסלה שזזה או דולפת.', 'guide' => 'concealed-cistern', 'page' => 'toilet-cistern'],
-        ['icon' => 'faucet', 'emoji' => '🚰', 'title' => 'ברזים וסוללות',     'text' => 'תיקון ברז מטפטף, החלפת סוללה במטבח או במקלחת, והתקנת ברזים חדשים.', 'guide' => '', 'page' => 'faucets'],
+        ['icon' => 'faucet', 'emoji' => '🚰', 'title' => 'ברזים וסוללות',     'text' => 'תיקון ברז מטפטף, החלפת סוללה במטבח או במקלחת, והתקנת ברזים חדשים.', 'guide' => 'dripping-tap', 'page' => 'faucets'],
         ['icon' => 'pipe',   'emoji' => '🔧', 'title' => 'תיקוני צנרת',       'text' => 'פיצוץ צינור, החלפת צנרת ישנה, והכנה למטבח או לאמבטיה חדשים.', 'guide' => 'renovation-plumbing', 'page' => 'pipe-repair'],
         ['icon' => 'sewer',  'emoji' => '🚛', 'title' => 'ביובית',            'text' => 'סתימה בקו הביוב הראשי, שטיפת קווים בלחץ מים וצילום הקו.', 'guide' => 'when-sewer-truck', 'page' => 'biuvit'],
     ];
