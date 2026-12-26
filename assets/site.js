@@ -1,6 +1,15 @@
 (function(){
   var CFG = window.SITE_CFG || {};
 
+  // בנייד: מציגים את הכפתורים הצפים רק אחרי שכפתורי הפתיחה יצאו מהמסך (העיצוב ב-site.css)
+  var floats = document.querySelector('.floating-buttons');
+  var heroCtas = document.querySelector('.hero .hero-ctas');
+  if (floats && heroCtas && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){
+      floats.classList.toggle('at-hero', en[en.length - 1].isIntersecting);
+    }).observe(heroCtas);
+  }
+
   // מחזיר מספר ישראלי תקין בפורמט 05XXXXXXXX, או מחרוזת ריקה
   function normalizePhone(raw){
     var d = String(raw || '').replace(/[^\d+]/g, '');

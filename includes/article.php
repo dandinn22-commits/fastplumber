@@ -57,7 +57,7 @@ function render_article(array $a) {
 </ul></nav>
 <div class="article-cta">
 <h2>צריכים אינסטלטור?</h2>
-<p>משאירים פרטים ואנחנו חוזרים אליכם תוך <?= e(RESPONSE_TIME) ?>. בתקלה דחופה – התקשרו.</p>
+<p>משאירים פרטים ואנחנו חוזרים אליכם. הגעה עד <?= e(ARRIVAL_TIME) ?>, בשעות הפעילות. בתקלה דחופה – התקשרו.</p>
 <div class="row">
 <a class="a-call" href="tel:<?= PHONE_TEL ?>">התקשרו: <span dir="ltr"><?= PHONE_DISPLAY ?></span></a>
 <a class="a-wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener">כתבו לנו בווטסאפ</a>

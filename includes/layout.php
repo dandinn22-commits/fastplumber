@@ -179,7 +179,7 @@ function business_schema() {
         'telephone' => PHONE_INTL,
         'email' => CONTACT_EMAIL,
         'taxID' => COMPANY_ID,
-        'description' => 'אינסטלטור באזור המרכז עם ' . YEARS_EXPERIENCE . ' שנות ניסיון – פתיחת סתימות, תיקוני דודים (תיקון בלבד), ניאגרות סמויות ואסלות, ברזים וסוללות, תיקוני צנרת ושירותי ביובית. מחיר מראש, אחריות מלאה על כל עבודה, שירות חירום, וחוזרים אליכם תוך ' . RESPONSE_TIME . '.',
+        'description' => 'אינסטלטור באזור המרכז עם ' . YEARS_EXPERIENCE . ' שנות ניסיון – פתיחת סתימות, תיקוני דודים (תיקון בלבד), ניאגרות סמויות ואסלות, ברזים וסוללות, תיקוני צנרת ושירותי ביובית. מחיר מראש, אחריות מלאה על כל עבודה, שירות חירום, והגעה עד ' . ARRIVAL_TIME . '.',
         'priceRange' => '₪₪',
         'address' => ['@type' => 'PostalAddress', 'addressRegion' => 'מחוז המרכז', 'addressCountry' => 'IL'],
         'areaServed' => $areas,
@@ -286,8 +286,8 @@ function inline_css() {
 
 function home_faqs() {
     return [
-        ['תוך כמה זמן חוזרים אליי?', 'תוך ' . RESPONSE_TIME . ' מהפנייה, בשעות הפעילות. בתקלה דחופה עדיף להתקשר ישירות.'],
-        ['אתם נותנים שירות חירום?', 'כן. בפיצוץ צינור, הצפה או ביוב שעולה – התקשרו ונעשה הכול כדי להגיע מהר. עד שנגיע, סגרו את ברז המים הראשי.'],
+        ['תוך כמה זמן אתם מגיעים?', 'הגעה עד ' . ARRIVAL_TIME . ', בשעות הפעילות. בתקלה דחופה עדיף להתקשר ישירות.'],
+        ['אתם נותנים שירות חירום?', 'כן, בשעות הפעילות. בפיצוץ צינור, הצפה או ביוב שעולה – התקשרו. הגעה עד ' . ARRIVAL_TIME . '. עד שנגיע, סגרו את ברז המים הראשי.'],
         ['כמה עולה ביקור של אינסטלטור?', 'המחיר תלוי בסוג התקלה. בשיחה נשאל כמה שאלות, ואם אפשר נבקש תמונה, כדי לתת לכם מחיר לפני שמגיעים.'],
         ['אתם עושים גם ביובית?', 'כן – פותחים סתימות בקו הביוב הראשי, שוטפים קווים בלחץ מים, מנקים שורשים ומצלמים את הקו כדי לראות איפה הבעיה. <a href="/biuvit/">פרטים על שירות הביובית</a>.'],
         ['יודעים מה המחיר לפני שמתחילים?', 'כן. אומרים לכם מראש מה צריך לעשות ומה המחיר – בלי הפתעות.'],
@@ -337,18 +337,18 @@ function site_header() { ?>
 function hero_badges() { ?>
     <ul class="hero-badges">
       <li>🏆 <?= e(years_text()) ?></li>
-      <li>⚡ חוזרים תוך <?= e(RESPONSE_TIME) ?></li>
+      <li>⚡ הגעה עד <?= e(ARRIVAL_TIME) ?></li>
       <li>📅 <?= e(AVAILABILITY_BADGE) ?></li>
       <li>💰 מחיר ידוע מראש</li>
       <li>🛡️ אחריות מלאה על העבודה</li>
-      <li>🚨 שירות חירום</li>
+      <li>🚨 שירות חירום בשעות הפעילות</li>
     </ul>
 <?php }
 
 function hero_buttons($formAnchor = '#quoteForm') { ?>
     <div class="hero-ctas">
-      <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-whatsapp"><?= wa_icon(20) ?> שלחו הודעה בוואטסאפ</a>
       <a href="tel:<?= PHONE_TEL ?>" class="btn btn-call">📞 התקשרו עכשיו: <span dir="ltr"><?= PHONE_DISPLAY ?></span></a>
+      <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-whatsapp"><?= wa_icon(20) ?> שלחו הודעה בוואטסאפ</a>
       <a href="<?= $formAnchor ?>" class="btn btn-outline">קבלו הצעת מחיר מהירה</a>
     </div>
 <?php }
@@ -370,7 +370,7 @@ function hero($line1, $line2, $sub, $issue = '') {
 <section class="quick-quote" id="quote">
   <div class="container">
     <div class="quick-quote-card">
-      <h2>רוצים הצעת מחיר תוך <?= e(RESPONSE_TIME) ?>?</h2>
+      <h2>צריכים אינסטלטור? הגעה עד <?= e(ARRIVAL_TIME) ?></h2>
       <p>השאירו שם וטלפון בלבד – נחזור אליכם בהקדם</p>
 <?php lead_form('quoteForm', 'q', 'טופס עליון', true, $issue); ?>
     </div>
@@ -461,8 +461,8 @@ function how_section() { ?>
 <h2>איך זה עובד?</h2>
 <ol class="steps-list">
 <li><span class="step-num">1</span><h3>משאירים פרטים</h3><p>בטופס, בטלפון או בווטסאפ. אפשר לצרף תמונה או סרטון קצר של התקלה.</p></li>
-<li><span class="step-num">2</span><h3>מקבלים הצעת מחיר</h3><p>חוזרים אליכם תוך <?= e(RESPONSE_TIME) ?> עם מחיר ברור, לפני שמגיעים.</p></li>
-<li><span class="step-num">3</span><h3>מתקנים ומשאירים נקי</h3><p>מגיעים בזמן שסוכם, מתקנים, בודקים שהכול עובד ומנקים אחרינו.</p></li>
+<li><span class="step-num">2</span><h3>מקבלים הצעת מחיר</h3><p>חוזרים אליכם עם מחיר ברור, לפני שמגיעים.</p></li>
+<li><span class="step-num">3</span><h3>מתקנים ומשאירים נקי</h3><p>מגיעים עד <?= e(ARRIVAL_TIME) ?>, מתקנים, בודקים שהכול עובד ומנקים אחרינו.</p></li>
 </ol>
 </div>
 </section>
@@ -474,8 +474,8 @@ function why_section() { ?>
     <h2>למה לבחור באינסטלטור ברגע?</h2>
     <div class="adv-grid">
       <div class="adv-item"><span class="adv-emoji" aria-hidden="true">💰</span><h3>מחיר ידוע מראש</h3><p>אומרים מה צריך לעשות ומה המחיר – לפני שמתחילים. בלי הפתעות.</p></div>
-      <div class="adv-item"><span class="adv-emoji" aria-hidden="true">⚡</span><h3>מענה תוך <?= e(RESPONSE_TIME) ?></h3><p>חוזרים אליכם מהר ומתאמים הגעה בזמן שנוח לכם.</p></div>
-      <div class="adv-item"><span class="adv-emoji" aria-hidden="true">📅</span><h3>זמינים מהיום להיום</h3><p>ברוב המקרים מגיעים עוד באותו יום.</p></div>
+      <div class="adv-item"><span class="adv-emoji" aria-hidden="true">⚡</span><h3>הגעה עד <?= e(ARRIVAL_TIME) ?></h3><p>בשעות הפעילות. אפשר גם לתאם הגעה בזמן שנוח לכם.</p></div>
+      <div class="adv-item"><span class="adv-emoji" aria-hidden="true">📅</span><h3>זמינים מהיום להיום</h3><p>ברוב המקרים מטפלים בתקלה עוד באותו יום.</p></div>
       <div class="adv-item"><span class="adv-emoji" aria-hidden="true">🛡️</span><h3>אחריות מלאה</h3><p>על כל עבודה שאנחנו מבצעים.</p></div>
       <div class="adv-item"><span class="adv-emoji" aria-hidden="true">🧹</span><h3>עבודה נקייה</h3><p>מגינים על הרצפה והארונות ומשאירים את המקום מסודר.</p></div>
       <div class="adv-item"><span class="adv-emoji" aria-hidden="true">🏆</span><h3><?= e(years_text()) ?></h3><p>בתיקוני אינסטלציה בבתים ובעסקים במרכז.</p></div>
@@ -548,7 +548,7 @@ function cta_strip() { ?>
 <section class="cta-strip">
   <div class="container">
     <h2>יש תקלה? בואו נפתור אותה <span class="highlight">היום</span></h2>
-    <p>התקשרו, כתבו בווטסאפ או השאירו פרטים – חוזרים אליכם תוך <?= e(RESPONSE_TIME) ?></p>
+    <p>התקשרו, כתבו בווטסאפ או השאירו פרטים – הגעה עד <?= e(ARRIVAL_TIME) ?></p>
 <?php hero_buttons('#contact'); ?>
   </div>
 </section>

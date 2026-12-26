@@ -7,7 +7,7 @@ page_head(['title' => 'תודה שהשארתם פרטים – ' . SITE_NAME, 'pa
     <img class="thanks-logo" src="/assets/logo.svg" alt="<?= e(SITE_NAME) ?>" width="120" height="120">
     <div class="thanks-check" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1A8FE3"/><path d="M14 25l7 7 13-15" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>תודה<span class="accent" id="nameSpan"></span>! הפרטים התקבלו</h1>
-    <p class="sub">צוות "<?= e(SITE_NAME) ?>" קיבל את הפנייה וכבר בודק אותה – נחזור אליכם תוך <?= e(RESPONSE_TIME) ?>, בשעות הפעילות.</p>
+    <p class="sub">צוות "<?= e(SITE_NAME) ?>" קיבל את הפנייה וכבר בודק אותה – נחזור אליכם בהקדם. הגעה עד <?= e(ARRIVAL_TIME) ?>, בשעות הפעילות.</p>
     <div class="photo-box">
       <h2>רוצים מחיר מהיר ומדויק יותר?</h2>
       <p>שלחו לנו עכשיו בווטסאפ תמונה או סרטון קצר של התקלה. ככה נוכל להבין מה צריך כבר בשיחה הראשונה.</p>
