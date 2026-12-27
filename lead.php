@@ -2,7 +2,7 @@
 /* =====================================================================
    קבלת לידים מהטפסים – אינסטלטור ברגע
    1. בודק את הפרטים
-   2. שומר שורה בקובץ data/leads.csv (גיבוי – הקובץ חסום לגישה מבחוץ)
+   2. שומר שורה בקובץ leads.csv בתיקייה מחוץ לתיקיית האתר (domains/<domain>/leads) – לא נגיש מהאינטרנט
    3. שולח מייל לכתובת שב-LEAD_EMAIL
    מחזיר JSON: {"ok":true} או {"ok":false,"error":"..."}
    ===================================================================== */
@@ -53,8 +53,15 @@ $allowedIssues = ['', 'סתימה', 'ביובית / ביוב ראשי', 'נזי�
 if (!in_array($issue, $allowedIssues, true)) $issue = 'אחר';
 if (!preg_match('#^/[\w\-/.]*$#u', $page)) $page = '/';
 
-$dataDir = __DIR__ . '/data';
+// הלידים והגבלת הניסיונות נשמרים מחוץ לתיקיית האתר (public_html), כך שאי אפשר להגיע אליהם מהאינטרנט גם אם הגדרות השרת ישתנו.
+// אם אי אפשר ליצור את התיקייה שם – חוזרים לתיקיית data החסומה.
+$dataDir = dirname(__DIR__) . '/leads';
 if (!is_dir($dataDir)) @mkdir($dataDir, 0750, true);
+if (!is_dir($dataDir) || !is_writable($dataDir)) $dataDir = __DIR__ . '/data';
+if (!is_dir($dataDir)) @mkdir($dataDir, 0750, true);
+// העברה חד־פעמית של קובץ הלידים הישן מתיקיית data
+$oldCsv = __DIR__ . '/data/leads.csv';
+if ($dataDir !== __DIR__ . '/data' && is_file($oldCsv) && !file_exists($dataDir . '/leads.csv')) @rename($oldCsv, $dataDir . '/leads.csv');
 
 // הגבלה פשוטה: עד 6 שליחות ל-10 דקות מאותה כתובת
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
